@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAMEED • ULLAH PRO Sensi</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Consolas,monospace;
+  background:#000;
+  color:var(--text);
+  overflow-x:hidden;
+}
+body{--glow:#ffd700;--text:#ffd700;}
+
+.theme-0{--glow:#ffd700;--text:#ffd700;}
+.theme-1{--glow:#00ff66;--text:#00ff66;}
+.theme-2{--glow:#00ccff;--text:#00ccff;}
+.theme-3{--glow:#ff0033;--text:#ff0033;}
+.theme-4{--glow:#9d00ff;--text:#d080ff;}
+.theme-5{--glow:#ffaa00;--text:#ffaa00;}
+.theme-6{--glow:#00ffff;--text:#00ffff;}
+.theme-7{--glow:#39ff14;--text:#39ff14;}
+.theme-8{--glow:#ff00ff;--text:#ff66ff;}
+.theme-9{--glow:#ffffff;--text:#ffffff;}
+
+canvas{position:fixed;inset:0;z-index:-1}
+
+header{
+  text-align:center;
+  font-size:26px;
+  padding:18px;
+  text-shadow:0 0 20px var(--glow);
+}
+
+.top-controls{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+
+input{
+  padding:12px;
+  width:240px;
+  background:#050505;
+  border:none;
+  border-radius:10px;
+  color:var(--text);
+  box-shadow:0 0 15px var(--glow);
+  outline:none;
+}
+
+button{
+  padding:10px 14px;
+  background:#050505;
+  border:none;
+  border-radius:10px;
+  color:var(--text);
+  box-shadow:0 0 15px var(--glow);
+  cursor:pointer;
+}
+button:hover{transform:scale(1.05)}
+
+.container{
+  padding:15px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:15px;
+}
+
+.card{
+  background:
+    linear-gradient(145deg, rgba(0,0,0,.9), rgba(5,20,10,.95)),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0,255,120,0.03),
+      rgba(0,255,120,0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  padding:15px;
+  border-radius:15px;
+  border:1px solid rgba(0,255,120,.2);
+  box-shadow:0 0 25px var(--glow);
+}
+.card h3{margin:0 0 8px;font-size:16px}
+.val{font-size:14px;line-height:1.6}
+
+/* ✅ WhatsApp Button Style */
+#waBtn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+}
+
+#hackAnim{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.92);
+  color:#00ff66;
+  font-size:22px;
+  z-index:999;
+  text-align:center;
+}
+
+#aiPage{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.95);
+}
+.box{
+  background:#050505;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 0 40px var(--glow);
+  text-align:center;
+  max-width:360px;
+  width:90%;
+}
+</style>
+</head>
+<body class="theme-0">
+<canvas id="matrix"></canvas>
+
+<header>HAMEED • ULLAH PRO SENSI</header>
+
+<div class="top-controls">
+  <button onclick="switchTheme()">Switch Mode</button>
+  <button onclick="openAI()">Generate with AI</button>
+</div>
+
+<div class="top-controls">
+  <input id="search" placeholder="Search mobile model...">
+</div>
+
+<div class="container" id="cards"></div>
+
+<!-- ✅ WhatsApp Button Added -->
+<button id="waBtn" onclick="openWA()">Join WhatsApp</button>
+
+<div id="hackAnim">ACCESS GRANTED<br>INJECTING HACKER SENSI…</div>
+
+<!-- AI PAGE -->
+<div id="aiPage">
+  <div class="box">
+    <h3>AI SENSI GENERATOR</h3><br>
+    <input id="aiModel" placeholder="Mobile Model"><br><br>
+    <input id="aiRam" placeholder="RAM (GB)"><br><br>
+    <input id="aiStore" placeholder="Storage (GB)"><br><br>
+    <button onclick="genAI()">Generate</button>
+    <button onclick="closeAI()">Close</button>
+    <div id="aiResult"></div>
+  </div>
+</div>
+
+<script>
+
+// ✅ WhatsApp Link Function
+const wa = "https://whatsapp.com/channel/0029Vb7CCmzAu3aVUSEFw93z";
+function openWA(){
+  window.open(wa,"_blank");
+}
+
+// MATRIX
+const c=document.getElementById("matrix"),x=c.getContext("2d");
+function resize(){c.width=innerWidth;c.height=innerHeight}
+resize();onresize=resize;
+let drops=Array(140).fill(1);
+setInterval(()=>{
+  x.fillStyle="rgba(0,0,0,.1)";
+  x.fillRect(0,0,c.width,c.height);
+  x.fillStyle=getComputedStyle(document.body).getPropertyValue("--glow");
+  x.font="14px monospace";
+  drops.forEach((d,i)=>{
+    x.fillText("01",i*16,d*16);
+    drops[i]=d*16>c.height||Math.random()>0.96?0:d+1;
+  });
+},45);
+
+// THEME
+let t=0;
+function switchTheme(){
+  t = (t+1)%10;
+  document.body.className="theme-"+t;
+}
+
+// SENSI
+function sensi(r=4,s=64){
+  let dpi=420+r*30+s/3;
+  let g=94;
+  return `DPI:${Math.round(dpi)}<br>
+General:${g}%<br>
+Red Dot:${g-2}%<br>
+2x:${g-5}%<br>
+4x:${g-8}%<br>
+AWM:${g-12}%`;
+}
+
+// MODELS
+const series=[
+["Infinix Note",1,30],["Infinix Hot",1,40],["Infinix Smart",1,25],
+["Tecno Spark",1,40],["Tecno Camon",1,30],
+["Samsung A",10,55],["Samsung M",10,35],
+["Realme C",10,55],["Vivo Y",10,40],
+["Oppo A",10,40],["Redmi Note",5,30],
+["iPhone",6,15]
+];
+
+const cards=document.getElementById("cards");
+series.forEach(s=>{
+  for(let i=s[1];i<=s[2];i++){
+    const d=document.createElement("div");
+    d.className="card";
+    d.dataset.name=(s[0]+i).toLowerCase();
+    d.innerHTML=`<h3>${s[0]} ${i}</h3>
+    <div class="val">${sensi()}</div>
+    <button onclick="copyS(this)">Copy</button>`;
+    cards.appendChild(d);
+  }
+});
+
+// SEARCH
+search.oninput=()=>{
+  let v=search.value.toLowerCase();
+  document.querySelectorAll(".card").forEach(c=>{
+    c.style.display=c.dataset.name.includes(v)?"block":"none";
+  });
+};
+
+// COPY
+function copyS(b){
+  hackAnim.style.display="flex";
+  setTimeout(()=>{
+    navigator.clipboard.writeText(b.parentElement.querySelector(".val").innerText);
+    hackAnim.style.display="none";
+  },800);
+}
+
+// AI
+function openAI(){aiPage.style.display="flex"}
+function closeAI(){aiPage.style.display="none"}
+function genAI(){
+  const model = aiModel.value.trim();
+  const r = parseInt(aiRam.value);
+  const s = parseInt(aiStore.value);
+
+  if(!model){ alert("Please enter Mobile Model!"); return; }
+  if(isNaN(r) || r <= 0){ alert("Please enter valid RAM!"); return; }
+  if(isNaN(s) || s <= 0){ alert("Please enter valid Storage!"); return; }
+
+  let dpi = 400 + r*25 + s/2;
+  let base = 90 + (model.length % 10);
+  let result = `DPI:${Math.round(dpi)}<br>
+General:${base}%<br>
+Red Dot:${base-2}%<br>
+2x:${base-5}%<br>
+4x:${base-8}%<br>
+AWM:${base-12}%`;
+
+  aiResult.innerHTML=`
+  <div class="card">
+    <h3>${model} AI Hacker Sensi</h3>
+    <div class="val">${result}</div>
+    <button onclick="copyS(this)">Copy</button>
+  </div>`;
+}
+</script>
+</body>
+</html>
